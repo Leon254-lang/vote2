@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: voting-system-backend
+    env: node
+    plan: free
+    root: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        scope: all
+      - key: JWT_SECRET
+        scope: all
+
+  - type: web
+    name: voting-system-frontend
+    env: static
+    plan: free
+    root: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: build
+    envVars:
+      - key: REACT_APP_API_URL
+        value: https://voting-system-backend.onrender.com/api
